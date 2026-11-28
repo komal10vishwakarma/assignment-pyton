@@ -1,0 +1,218 @@
+next question
+QNO 2: Customer and Order Management
+There are two tables: customer and orders. Both tables are connected using customer_id.
+
+1. Create tables
+CREATE TABLE customer (
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(50),
+    city VARCHAR(50)
+);
+
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY,
+    order_date DATE,
+    amount DECIMAL(10,2),
+    customer_id INT,
+    FOREIGN KEY (customer_id) REFERENCES customer(customer_id)
+);
+
+2. Insert data
+INSERT INTO customer VALUES
+(1, 'Amit', 'Indore'),
+(2, 'Rahul', 'Pune'),
+(3, 'Priya', 'Mumbai'),
+(4, 'Neha', 'Delhi'),
+(5, 'Karan', 'Bhopal'),
+(6, 'Sneha', 'Jaipur');
+
+INSERT INTO orders VALUES
+(101, '2026-01-10', 25000, 1),
+(102, '2026-01-15', 18000, 2),
+(103, '2026-02-05', 35000, 1),
+(104, '2026-02-10', 12000, 3),
+(105, '2026-02-15', 45000, 4),
+(106, '2026-03-01', 22000, 2),
+(107, '2026-03-05', 50000, 3),
+(108, '2026-03-10', 15000, 1),
+(109, '2026-03-15', 30000, 5);
+
+Questions with solutions
+Q1. Display customer ID, name, city, order ID and amount of customers who placed orders.
+SELECT c.customer_id, c.customer_name, c.city, o.order_id, o.amount
+FROM customer c JOIN orders o
+ON c.customer_id = o.customer_id;
+
+Concept: INNER JOIN.
+
+Q2. Display each customer's name and total amount spent.
+SELECT c.customer_name, COALESCE(SUM(o.amount), 0)
+FROM customer c LEFT JOIN orders o
+ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.customer_name;
+
+Output:
+
+customer_name
+
+Total amount
+
+Amit
+
+75000
+
+Rahul
+
+40000
+
+Priya
+
+62000
+
+Neha
+
+45000
+
+Karan
+
+30000
+
+Sneha
+
+0
+
+Q3. Display customers whose total purchase amount is greater than 40000.
+SELECT c.customer_name, SUM(o.amount)
+FROM customer c JOIN orders o
+ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.customer_name
+HAVING SUM(o.amount) > 40000;
+
+Output:
+
+customer_name
+
+Total amount
+
+Amit
+
+75000
+
+Priya
+
+62000
+
+Neha
+
+45000
+
+Q4. Display orders whose amount is greater than the average order amount.
+SELECT * FROM orders
+WHERE amount > (SELECT AVG(amount) FROM orders);
+
+Output:
+
+order_id
+
+order_date
+
+amount
+
+customer_id
+
+103
+
+2026-02-05
+
+35000
+
+1
+
+105
+
+2026-02-15
+
+45000
+
+4
+
+107
+
+2026-03-05
+
+50000
+
+3
+
+109
+
+2026-03-15
+
+30000
+
+5
+
+Q5. Display customer name, city and amount of the highest order.
+SELECT c.customer_name, c.city, o.amount
+FROM customer c JOIN orders o
+ON c.customer_id = o.customer_id
+WHERE o.amount = (SELECT MAX(amount) FROM orders);
+
+Output:
+
+customer_name
+
+city
+
+amount
+
+Priya
+
+Mumbai
+
+50000
+
+Q6. Display customers who placed at least one order greater than the average order amount.
+SELECT DISTINCT c.*
+FROM customer c JOIN orders o
+ON c.customer_id = o.customer_id
+WHERE o.amount > (SELECT AVG(amount) FROM orders);
+
+Output:
+
+customer_id
+
+customer_name
+
+city
+
+1
+
+Amit
+
+Indore
+
+3
+
+Priya
+
+Mumbai
+
+4
+
+Neha
+
+Delhi
+
+5
+
+Karan
+
+Bhopal
+
+Q7. Display customer name and highest order amount where their highest order amount is greater than the average order amount.
+SELECT c.customer_name, MAX(o.amount)
+FROM customer c JOIN orders o
+ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.customer_name
+HAVING MAX(o.amount) > (SELECT AVG(amount) FROM orders);
