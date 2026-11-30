@@ -29,11 +29,11 @@ class Service:
 
             print("Fields cannot be empty")
             return
-
-        self.dao.report_found_item(found)
+        dao=Dao()
+        dao.report_found_item(found)
         print("Found Item Reported Successfully!")
 
-    def displaylostitems(self):
+    def displaylostitem(self):
 
         items = self.dao.view_lost_items()
 
@@ -49,7 +49,7 @@ class Service:
             print("Date:", lost.item_date)
             print("Contact:", lost.contact)
 
-    def displayfounditems(self):
+    def displayfounditem(self):
 
         items = self.dao.view_found_items()
 
@@ -65,12 +65,12 @@ class Service:
             print("Date:", found.item_date)
             print("Contact:", found.contact)
 
-    def searchlostitem(self, item_id):
+    def searchlostitem(self, item_name):
 
-        lost = self.dao.search_lost_item(item_id)
+        lost = self.dao.SearchLostItem(item_name)
 
         if lost is None:
-            print("No Lost Item Found With This ID")
+            print("No Lost Item Found With This Name")
             return
 
         print("\nItem ID:", lost.item_id)
@@ -80,12 +80,12 @@ class Service:
         print("Date:", lost.item_date)
         print("Contact:", lost.contact)
 
-    def searchfounditem(self, item_id):
+    def searchfounditem(self, item_name):
 
-        found = self.dao.search_found_item(item_id)
+        found = self.dao.SearchFoundItem(item_name)
 
         if found is None:
-            print("No Found Item Found With This ID")
+            print("No Found Item Found With This Name")
             return
 
         print("\nItem ID:", found.item_id)

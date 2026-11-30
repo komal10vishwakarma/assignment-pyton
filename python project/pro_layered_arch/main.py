@@ -38,27 +38,28 @@ while True:
         service.displaylostitem()
 
     elif choice==4:
-        Service.displayfounditem()
+        service.displayfounditem()
 
     elif choice==5:
         try:
-            item_id=int(input("Enter The Lost Item ID.."))
-        except ValueError:
-             print("Please Enter Valid Id...")
+            item_name=(input("Enter The Lost Item Name..."))
+        except ValueError: 
+             print("Please Enter Valid Name...")
              continue
-        service.search_lost(item_id)
+        service.searchlostitem(item_name)
         
     elif choice==6:
         try:
-            item_id=int(input("Enter The Found Item ID.."))
+            item_name=(input("Enter The Found Item Name.."))
         except ValueError:
             print("Please Enter Valid Id...")
             continue
-        service.search_lost(item_id)
+        service.searchfounditem(item_name)
 
     
     elif choice==7:
         print("Thank You For Using Lost & Found")
+        break
 
     
     else:
