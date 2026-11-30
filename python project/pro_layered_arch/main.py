@@ -1,13 +1,16 @@
-
-
-
-
-
+from model.lost_item import Lost
+from model.found_item import Found
+from service.service import Service
+service=Service()
 while True:
     print("""
-1-User RFegistration
-2-User Login
-3-Exit
+1. Report Lost Item
+2. Report Found Item
+3. View Lost Items
+4. View Found Items
+5. Search Lost Item
+6. Search Found Item
+7. Exit
     """)
     try:
         choice=int(input("Enter Your Choice Here-----"))
@@ -15,47 +18,48 @@ while True:
         print("Enter Choice Correctly...")
         continue
     if choice==1:
-        while True:
-            print("""
-USER DASHBOARD
-1-Report Lost Item
-2-Report Found Item
-3-View Lost Items
-4-View Found Items
-5-Search Items
-6-View My Reports
-7-Submit Claim
-8-View My Claims
-            """)
-            try:
-                choice=int(input("Enter Your Choice..."))
-                if choice==1:
-                    pass
-                elif choice==2:
-                    pass
-                elif choice==3:
-                    pass
-                elif choice==4:
-                    pass
-                elif choice==5:
-                    pass
-                elif choice==6:
-                    pass
-                elif choice==7:
-                    pass
-                elif choice==7:
-                    pass
-                elif choice==7:
-                    pass
-                
-            except ValueError:
-                print("Enter Choice Correctly")
+        item_name=input("Enter The Lost item Name Here....")
+        description=input("Enter The Description Of The Lost Item...")
+        location=input("Enter The Location Where You Find The Item...")
+        contact=(input("Enter Your Contact Number Here..."))
+        lost=Lost(item_name,description,location,contact)
+        service.addlostitem(lost)
+        
  
     elif choice==2:
-        pass
+        item_name=input("Enter The Found item Name Here....")
+        description=input("Enter The Description Of The Lost Item...")
+        location=input("Enter The Location Where You Find The Item...")
+        contact=(input("Enter Your Contact Number Here..."))
+        found=Found(item_name,description,location,contact)
+        service.addfounditem(found)
 
     elif choice==3:
-        pass 
+        service.displaylostitem()
+
+    elif choice==4:
+        Service.displayfounditem()
+
+    elif choice==5:
+        try:
+            item_id=int(input("Enter The Lost Item ID.."))
+        except ValueError:
+             print("Please Enter Valid Id...")
+             continue
+        service.search_lost(item_id)
+        
+    elif choice==6:
+        try:
+            item_id=int(input("Enter The Found Item ID.."))
+        except ValueError:
+            print("Please Enter Valid Id...")
+            continue
+        service.search_lost(item_id)
+
+    
+    elif choice==7:
+        print("Thank You For Using Lost & Found")
+
     
     else:
         print("Invalid Choice")

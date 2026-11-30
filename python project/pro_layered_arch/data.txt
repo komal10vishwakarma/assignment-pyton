@@ -1,0 +1,63 @@
+mysql> create database lost_and_found;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use lost_and_found;
+Database changed
+mysql> CREATE TABLE lost_items (
+    ->     item_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     item_name VARCHAR(100) NOT NULL,
+    ->     description VARCHAR(255),
+    ->     location VARCHAR(150),
+    ->     date DATE,
+    ->     contact VARCHAR(15)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE TABLE found_items (
+    ->     item_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     item_name VARCHAR(100) NOT NULL,
+    ->     description VARCHAR(255),
+    ->     location VARCHAR(150),
+    ->     date DATE,
+    ->     contact VARCHAR(15)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> SHOW TABLES;
++--------------------------+
+| Tables_in_lost_and_found |
++--------------------------+
+| found_items              |
+| lost_items               |
++--------------------------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> DESC lost_items;
++-------------+--------------+------+-----+---------+----------------+
+| Field       | Type         | Null | Key | Default | Extra          |
++-------------+--------------+------+-----+---------+----------------+
+| item_id     | int          | NO   | PRI | NULL    | auto_increment |
+| item_name   | varchar(100) | NO   |     | NULL    |                |
+| description | varchar(255) | YES  |     | NULL    |                |
+| location    | varchar(150) | YES  |     | NULL    |                |
+| date        | date         | YES  |     | NULL    |                |
+| contact     | varchar(15)  | YES  |     | NULL    |                |
++-------------+--------------+------+-----+---------+----------------+
+6 rows in set (0.01 sec)
+
+mysql>
+mysql> DESC found_items;
++-------------+--------------+------+-----+---------+----------------+
+| Field       | Type         | Null | Key | Default | Extra          |
++-------------+--------------+------+-----+---------+----------------+
+| item_id     | int          | NO   | PRI | NULL    | auto_increment |
+| item_name   | varchar(100) | NO   |     | NULL    |                |
+| description | varchar(255) | YES  |     | NULL    |                |
+| location    | varchar(150) | YES  |     | NULL    |                |
+| date        | date         | YES  |     | NULL    |                |
+| contact     | varchar(15)  | YES  |     | NULL    |                |
++-------------+--------------+------+-----+---------+----------------+
+6 rows in set (0.00 sec)
+
+mysql>
