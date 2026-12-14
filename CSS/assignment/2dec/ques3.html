@@ -4,16 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;        }
+        nav{
+            margin-top:5px;
+            width: 100vw;
+            height: 10vh;
+            background-color: rgb(15, 15, 15);
+            border-bottom: 5px solid rgb(226, 131, 42);
+        }
+        ul{
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            height: 100%;    
+        }
+        li{
+            list-style: none;
+            margin: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-right: 2px solid white;
+            height: 100%;
+            padding: 1.5%;            
+            
+        }
+        a{
+            color: rgb(248, 248, 248);
+            justify-content: left;
+            text-decoration: none;
+            justify-content: left;
+            
+            
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar">
-       <li><a href="">HOME</a></li>
-       <li><a href="">ABOUT</a></li>
-       <li><a href="">PRODEUCT</a></li>
-       <li><a href="">SERVICES</a></li>
-       <li><a href="">CONTACT</a></li>
-       <li><a href="">USERS</a></li>
-       <li><a href="">LOGIN</a></li>
+        <ul>
+            <li><a href="#">HOME</a></li>
+            <li><a href="#">ABOUT</a></li>
+            <li><a href="#">PRODEUCT</a></li>
+            <li><a href="#">SERVICES</a></li>
+            <li><a href="#">CONTACT</a></li>
+            <li><a href="#">USERS</a></li>
+            <li><a href="#">LOGIN</a></li>
+        </ul>
     </nav>
 </body>
 </html>
