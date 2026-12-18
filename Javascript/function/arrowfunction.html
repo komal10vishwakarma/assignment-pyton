@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // Arrow function equivalent
+        const addArrow = (a, b) => a + b;
+
+        console.log(addArrow(5, 3)); // Output: 8
+
+        //square coode...with arrow function
+        const x = n => n * n
+
+        //more than one use in arrow function so use return as well as bracket
+        let cal = (a, b) => {
+            let sum = a + b
+            let pro = a * b
+            console.log("sum is", sum)
+            return pro
+        }
+        //arrow function me object
+        let get = () => ({
+            name: "komi", course: "java"
+        })
+
+        // deafult parameter
+        function greet(name = "guest") {
+            console.log("hello", name)
+        }
+        greet(komalll)
+
+        //rest parameter--------------------
+        function dis(first, second, ...rem) {
+            console.log(first)
+            console.log(second)
+            console.log("all left value", rem)
+
+        } dis(10, 20, 30, 40, 50, 60)
+
+        //callback function
+        function greet(callback) {
+            console.log("Hello!");
+            callback();
+        }
+        function message() {
+            console.log("Welcome Komal!");
+        }
+        greet(message);
+
+
+
+        // set time Out //1 ////----y ek baar chlta h 
+        function greet() {
+            console.log("Hello Komal!");
+        }
+        setTimeout(greet, 2000);
+
+        //2
+        setTimeout(() => {
+            console.log("Welcome!");
+        }, 3000);
+
+
+        //function greet(name) {
+        console.log("Hello " + name);
+
+
+        setTimeout(greet, 2000, "Komal");
+        function greet(name) {
+            console.log("Hello " + name);
+        }
+
+        setTimeout(greet, 2000, "Komal");
+
+        //setInterval////---- baar baar chlta h like timer or clock
+        function greet() {
+            console.log("Hello Komal!");
+        }
+
+        setInterval(greet, 2000);
+
+        // count using set interval 
+        let count = 1;
+
+        setInterval(() => {
+            console.log(count);
+            count++;
+        }, 1000);
+    </script>
+</body>
+
+</html>
+
+
+<!-- Key Rules of Arrow Functions in JavaScript
+1. Use the => symbol instead of the function keyword.
+2. Arrow functions can be assigned to variables.
+3. If there is only one parameter, parentheses () are optional.
+4. If there are zero or multiple parameters, parentheses () are required.
+5. If the function has one expression, {} and return can be omitted.
+6. For multiple statements, use {} and explicitly write return if needed.
+7. Arrow functions do not have their own this keyword.
+8. Arrow functions cannot be used as constructors with new.
+9. Arrow functions do not have their own arguments object.
+10. Arrow functions are not hoisted like function declarations. -->

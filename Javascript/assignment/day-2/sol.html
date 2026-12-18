@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let s = prompt("enter the number").split("").map(Number);
+        let pro=1
+        let r=[]
+        let sum=0
+        let small=r[0]
+        for (let i=0;i<s.length-1;i++){
+            pro=s[i]*s[i+1];
+            r.push(pro)
+        }
+        console.log("Products: ",r)
+        for (let i=0;i<r.length;i++){
+            sum=sum+r[i];
+        }console.log(sum)
+
+        min = Math.min(...r)
+        console.log(min)
+        
+
+
+        
+        
+        
+    </script>
+</body>
+</html>
+
+
+

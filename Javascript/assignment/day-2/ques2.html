@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        s=prompt("Enter the string")
+        x=s.split(" ").map(Number)
+        console.log(x)
+        let isbreak=false
+       for (let i=0;i<x.length;i++){
+            if(!x[i]<x[i+1]){
+                isbreak=true
+                break
+            }
+       }
+       if(!isbreak){
+            console.log("Strictly Increasing Number")
+       }
+       
+    </script>
+</body>
+</html>

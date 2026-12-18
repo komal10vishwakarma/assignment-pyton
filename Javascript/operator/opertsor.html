@@ -20,7 +20,7 @@
 
         // console.log("apple"==="apple")
 
-        // //TRUTH AND FALSE VALUES
+// //TRUTH AND FALSE VALUES
         // console.log(Boolean(0))
         // console.log(Boolean(""))
         // console.log(Boolean(null))
@@ -36,7 +36,7 @@
         // console.log(Boolean(  !!0))
 
 
-        //INCREMENT AND DECREEMENT
+//INCREMENT AND DECREEMENT
         // a=10
         // y=++a
         // console.log(a)
@@ -71,7 +71,7 @@
         // }
 
 
-        //STRICTLY OR LOOSLEY EQUALITY
+//STRICTLY OR LOOSLEY EQUALITY
         // console.log(10==10)
         // console.log(10=="10")
         // console.log(0==false)
@@ -90,7 +90,7 @@
         // console.log(10!=="10")
    
 
-        //LOOPS
+//LOOPS
         // let i = 0;
         // while (i < 3) {
         //   console.log(i); // logs 0, then 1, then 2
@@ -107,14 +107,146 @@
 
 
 
-        a=1
-            do{
-                console.log(a)
-                a++   
-            }while (a<=10)
-                console.log()
-            
+        // a=1
+        //     do{
+        //         console.log(a)
+        //         a++   
+        //     }while (a<=10)
+        //         console.log()
+           
         
+//NULL COALESCING OPERATOR ??
+        // let stuname=null
+        // let displayname=stuname??"aayush"
+        // console.log(displayname)
+        // console.log(null??"default")
+        // console.log(undefined??"default")
+        // console.log(0??"default")
+        // console.log(false??"default")
+        // console.log(""??"default")
+        // console.log(10??"default")
+
+
+        // let user={
+        //     name:"",
+        //     age:0,
+        //     email:null
+        // }
+        // let name=user.name??"guests"
+        // let age=user.age??18
+        // let mail=user.email??"not provided"
+        // console.log(name)
+        // console.log(age)
+        // console.log(mail)
+
+
+        // let pro={
+        //     name:"laptop",
+        //     price:898
+        // }
+        // console.log(pro.name??"unknown products")
+        // console.log(pro.price??0)
+        // console.log(pro.discount??0)
+        // console.log(pro.stock??"not avaialable bhai")
+
+
+
+
+        // function getuserage(){
+        //     return null
+        // }
+        // let agggee=getuserage()??110
+        // console.log(age)
+
+        // function display(msg){
+        //     let finalmsg=msg??"welcome mittra"
+        //     console.log(finalmsg)
+        // }
+        // display("heyyy aayush")
+        // display()
+        // display("")
+
+
+//OPTIONAL CHAINING OPERATOR
+        // let students={
+        //     name:"komiiiii",
+        //     age:0,   
+        // }
+        // console.log(stu.name)
+        // console.log(stu.age)
+        // console.log(stu.city?.address) //operator
+
+
+        // let emp={
+        //     name:"komiiiii",
+        //     depart:{
+        //         "dname":"IT",
+        //         "dlocation":"indore"
+        //     },   
+        // }
+        // console.log(emp.name)
+        // console.log(emp.depart?.dname)
+        // console.log(emp.depart?.dlocation)
+        // console.log(emp.depart?.category) //operator  
+
+//OPTIONAL CHAINING WITH MULTIPLE NESTED PROPERTIES
+        // let students={
+        //     id:101,
+        //     name:"komal",
+        //     contact:{
+        //         address:{
+        //             city:"indore",
+        //             state:"mp"
+        //         }
+        //     }
+
+        // }
+        // console.log(students?.contact)
+        // console.log(students?.contact?.address?.city)
+
+
+        // let students=[
+        // {name:"k",m:90},
+        // {name:"kapil",m:80},
+        // {name:"aayu",m:50},      
+        // ]
+        // console.log(students?.[0]?.name)
+        // console.log(students?.[3]?.name)
+
+//INSTANCE OF OPERATOR
+        // let a=[10,20,30]
+        // console.log(typeof a)
+        // console.log(a instanceof Array)
+        // console.log(a instanceof Object)
+
+        // let a=10
+        // let b= new Number(20)  
+        // let s1="hello"
+        // let s2= new String("hello")
+        // console.log(typeof a) 
+        // console.log(typeof b)
+        // console.log(typeof s1) 
+        // console.log(typeof s2) 
+        // console.log(a instanceof Number)
+        // console.log(s1 instanceof String)
+        // console.log(s2 instanceof String)
+        
+//IN OPERATOR
+        // const colors = ["red", "green", "blue"];
+
+        // console.log(0 in colors);       // Output: true (index 0 exists)
+        // console.log(2 in colors);       // Output: true (index 2 exists)
+        // console.log(5 in colors);       // Output: false (index 5 does not exist)
+        // console.log("red" in colors);   // Output: false (checks index, not value; use .includes() for values)
+        // console.log("length" in colors);// Output: true (length is an array property)
+
+
+          
+        
+
+
+
+
     </script>
 </body>
 </html>

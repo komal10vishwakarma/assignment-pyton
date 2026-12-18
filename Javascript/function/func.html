@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // function hello(name,age,course){
+        //     console.log("name",name)
+        //        console.log("age",age)
+        //        console.log("course",course)
+        // }
+        // hello("komal",20,"html")
+
+        //function returning as an object
+        function createUser(name, age) {
+            return {
+                userName: name,
+                userAge: age,
+                isActive: true
+            };
+        }
+
+        // Calling the function and storing the returned object
+        const user1 = createUser("Aarav", 25);
+
+        console.log(user1);          // Output: { userName: 'Aarav', userAge: 25, isActive: true }
+        console.log(user1.userName); // Output: Aarav
+
+
+        function cal(number) {
+            return number * number
+        }
+        console.log(cal(5))
+
+
+        //hoisting in function declaration
+        greet(); // TypeError: greet is not a function (with var) or ReferenceError (with const/let)
+        const greet = function () {
+            console.log("Hi!");
+        };
+
+        //function expression
+        // Assigning an anonymous function to a variable
+        const add = function (a, b) {
+            return a + b;
+        };
+        // Calling the function using the variable name
+        console.log(add(5, 3)); // Output: 8 
+
+
+        // Calling before definition throws an error
+        sayHi(); // ReferenceError: Cannot access 'sayHi' before initialization
+
+        const sayHi = function () {
+            console.log("Hi!");
+        };
+    </script>
+</body>
+
+</html>
